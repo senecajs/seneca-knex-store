@@ -27,6 +27,13 @@ of this version.
   `seneca-store-test` and `seneca-promisify` (D4), and the `.npmrc` that set
   `legacy-peer-deps`. The transaction tests run only when `seneca-entity`
   22.x is installed by hand.
+* Tests run on the Node.js test runner (`node --test`) with
+  `node:assert/strict`. `@hapi/lab` and `@hapi/code` are removed from the
+  development dependencies. The 159 tests are the same, with the
+  transaction placeholder still skipped. `npm test` still builds `dist/`
+  first, fails below 80% line coverage, now of `src/` through the source
+  maps, and writes `test/lcov.info`. The repository has an `.nvmrc` that
+  selects Node.js 24.
 
 ## 7.2.0 - 2026-10-08 (not published)
 

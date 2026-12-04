@@ -18,8 +18,8 @@ Goal: run `npm test` against a local Postgres started by Docker.
 
    The schema in `test/config/docker/dbschema.sql` is loaded on first start.
 
-4. Run the tests. `npm test` builds `dist/` with `tsc` and runs `lab` on the
-   compiled code:
+4. Run the tests. `npm test` builds `dist/` with `tsc` and runs the
+   Node.js test runner (`node --test`) on the compiled code:
 
    ```sh
    npm test
