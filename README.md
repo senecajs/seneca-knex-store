@@ -82,9 +82,14 @@ Tests need Postgres. With Docker and Node.js 24 or later:
 ```sh
 npm install
 npm run services:up    # postgres:18 on 127.0.0.1:55433
-npm test               # builds dist/ with tsc, then runs lab
+npm test               # builds dist/ with tsc, then runs node --test
 npm run services:down
 ```
+
+The tests run on the Node.js test runner (`node --test`) with
+`node:assert/strict`; `.nvmrc` selects Node.js 24. `npm test` fails
+below 80% line coverage of `src/` and writes `test/lcov.info`.
+`npm run test-some --pattern='smoke'` runs the tests whose names match.
 
 Settings are read from `SENECA_TEST_PG_*` variables, see
 [Run the tests locally](docs/how-to/run-the-tests-locally.md). The CI
