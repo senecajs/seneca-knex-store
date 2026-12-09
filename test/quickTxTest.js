@@ -25,7 +25,7 @@ async function run() {
     .use('..', configDB)
 
   seneca.ready(() => {
-      seneca.close()
+    seneca.close()
   })
 
   const s0 = await seneca.entity.transaction()

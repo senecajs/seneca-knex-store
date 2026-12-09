@@ -15,10 +15,7 @@ async function run() {
     },
   }
 
-  const seneca = Seneca()
-    .test()
-    .use('@seneca/entity')
-    .use('..', configDB)
+  const seneca = Seneca().test().use('@seneca/entity').use('..', configDB)
 
   await seneca.ready()
 
