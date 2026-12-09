@@ -132,7 +132,9 @@ function knex_store(this: any, options: Options) {
       }
       const pool = rootKnexClient
       rootKnexClient = null
-      pool.destroy().then(() => reply())
+      pool
+        .destroy()
+        .then(() => reply())
         .catch((err: any) => {
           reply(err)
         })
@@ -152,18 +154,21 @@ function knex_store(this: any, options: Options) {
   )
 
   // Release the Knex connection pool on close so the process can exit.
-  seneca.add('sys:seneca,cmd:close', function (this: any, msg: any, reply: any) {
-    const prior = this.prior.bind(this)
-    const pool = rootKnexClient
-    rootKnexClient = null
-    if (null == pool) {
-      return prior(msg, reply)
+  seneca.add(
+    'sys:seneca,cmd:close',
+    function (this: any, msg: any, reply: any) {
+      const prior = this.prior.bind(this)
+      const pool = rootKnexClient
+      rootKnexClient = null
+      if (null == pool) {
+        return prior(msg, reply)
+      }
+      pool
+        .destroy()
+        .catch(() => null)
+        .then(() => prior(msg, reply))
     }
-    pool
-      .destroy()
-      .catch(() => null)
-      .then(() => prior(msg, reply))
-  })
+  )
 
   seneca.add(
     'sys:entity,transaction:transaction',

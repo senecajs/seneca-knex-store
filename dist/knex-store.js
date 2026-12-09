@@ -84,7 +84,9 @@ function knex_store(options) {
             }
             const pool = rootKnexClient;
             rootKnexClient = null;
-            pool.destroy().then(() => reply())
+            pool
+                .destroy()
+                .then(() => reply())
                 .catch((err) => {
                 reply(err);
             });
